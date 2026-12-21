@@ -143,14 +143,14 @@ const Preloader = /** @constructor */ function () { // eslint-disable-line no-un
 			done: false,
 		};
 		const isGameEngine = file === 'index.wasm' || file === './index.wasm';
-        return fetch(isGameEngine ? 'engine-afd86044c8a4.bin' : file).then(function (response) {
-            if (isGameEngine && response.ok) {
-                if (typeof DecompressionStream !== 'function') {
-                    throw new Error('Hãy mở game bằng phiên bản mới của Chrome, Edge, Safari hoặc Firefox.');
-                }
-                const unpacked = response.body.pipeThrough(new DecompressionStream('gzip'));
-                response = new Response(unpacked, { headers: { 'Content-Type': 'application/wasm' } });
-            }
+		return fetch(isGameEngine ? 'engine-afd86044c8a4.bin' : file).then(function (response) {
+			if (isGameEngine && response.ok) {
+				if (typeof DecompressionStream !== 'function') {
+					throw new Error('Hãy mở game bằng phiên bản mới của Chrome, Edge, Safari hoặc Firefox.');
+				}
+				const unpacked = response.body.pipeThrough(new DecompressionStream('gzip'));
+				response = new Response(unpacked, { headers: { 'Content-Type': 'application/wasm' } });
+			}
 			if (!response.ok) {
 				return Promise.reject(new Error(`Failed loading file '${file}'`));
 			}
